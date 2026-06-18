@@ -1,0 +1,198 @@
+/* ==========================================
+   TAILWIND CSS
+========================================== */
+
+@import "tailwindcss";
+
+/* ==========================================
+   APPLICATION STYLES
+========================================== */
+
+ 
+@import "./animations.css";
+ 
+/* ==========================================
+   BASE LAYER
+========================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    font-family:
+      Inter,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  *:focus-visible {
+    outline: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================
+   COMPONENT LAYER
+========================================== */
+
+@layer components {
+  .glass-card {
+    @apply rounded-3xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-xl;
+  }
+
+  .dark .glass-card {
+    @apply border-white/10 bg-slate-900/40;
+  }
+
+  .dashboard-section {
+    @apply space-y-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold text-slate-900 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-500 dark:text-slate-400;
+  }
+
+  .table-container {
+    @apply overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+  }
+
+  .page-container {
+    @apply mx-auto w-full max-w-[1600px] p-4 md:p-6;
+  }
+}
+
+/* ==========================================
+   UTILITIES LAYER
+========================================== */
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      #6366f1,
+      #8b5cf6,
+      #06b6d4
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+  }
+
+  .bg-dashboard {
+    background:
+      radial-gradient(
+        circle at top left,
+        rgba(99, 102, 241, 0.15),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at top right,
+        rgba(139, 92, 246, 0.12),
+        transparent 35%
+      ),
+      radial-gradient(
+        circle at bottom,
+        rgba(6, 182, 212, 0.1),
+        transparent 40%
+      );
+  }
+
+  .scrollbar-hidden {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .transition-default {
+    transition:
+      all 0.25s ease;
+  }
+
+  .shadow-glass {
+    box-shadow:
+      0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .shadow-glass-lg {
+    box-shadow:
+      0 20px 50px rgba(15, 23, 42, 0.15);
+  }
+}
+
+/* ==========================================
+   RECHARTS SUPPORT
+========================================== */
+
+.recharts-wrapper {
+  font-size: 14px;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* ==========================================
+   REACT TOASTIFY
+========================================== */
+
+.Toastify__toast {
+  border-radius: 18px;
+  font-weight: 500;
+}
+
+.Toastify__toast-container {
+  z-index: 9999;
+}
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100vh;
+}
+
+/* ==========================================
+   SELECTION
+========================================== */
+
+::selection {
+  background: rgba(99, 102, 241, 0.2);
+}

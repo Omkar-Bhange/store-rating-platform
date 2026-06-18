@@ -1,0 +1,346 @@
+/* ==========================================
+   MODAL OVERLAY
+========================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 1rem;
+
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* ==========================================
+   MODAL CONTAINER
+========================================== */
+
+.modal-container {
+  width: 100%;
+  max-width: 640px;
+
+  max-height: 90vh;
+
+  overflow: hidden;
+
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 25px 60px rgba(15, 23, 42, 0.2);
+
+  animation: modalScaleIn 0.25s ease;
+}
+
+/* ==========================================
+   MODAL SIZES
+========================================== */
+
+.modal-sm {
+  max-width: 420px;
+}
+
+.modal-md {
+  max-width: 640px;
+}
+
+.modal-lg {
+  max-width: 900px;
+}
+
+.modal-xl {
+  max-width: 1200px;
+}
+
+.modal-full {
+  max-width: 95vw;
+  height: 95vh;
+}
+
+/* ==========================================
+   MODAL HEADER
+========================================== */
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1.5rem;
+
+  border-bottom: 1px solid
+    rgba(148, 163, 184, 0.15);
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.modal-subtitle {
+  margin-top: 0.25rem;
+
+  font-size: 0.875rem;
+
+  color: #64748b;
+}
+
+/* ==========================================
+   CLOSE BUTTON
+========================================== */
+
+.modal-close {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: transparent;
+
+  transition: all 0.25s ease;
+}
+
+.modal-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+
+  color: #ef4444;
+
+  transform: rotate(90deg);
+}
+
+/* ==========================================
+   MODAL BODY
+========================================== */
+
+.modal-body {
+  padding: 1.5rem;
+
+  overflow-y: auto;
+
+  max-height: calc(90vh - 150px);
+}
+
+/* ==========================================
+   MODAL FOOTER
+========================================== */
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  padding: 1.5rem;
+
+  border-top: 1px solid
+    rgba(148, 163, 184, 0.15);
+}
+
+/* ==========================================
+   CONFIRM DIALOG
+========================================== */
+
+.confirm-dialog {
+  text-align: center;
+}
+
+.confirm-icon {
+  width: 72px;
+  height: 72px;
+
+  margin: 0 auto 1.25rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.confirm-icon-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.confirm-icon-warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+}
+
+.confirm-icon-success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.confirm-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  color: #0f172a;
+}
+
+.confirm-description {
+  margin-top: 0.75rem;
+
+  color: #64748b;
+
+  line-height: 1.6;
+}
+
+/* ==========================================
+   MODAL FORM
+========================================== */
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================
+   MODAL SCROLLBAR
+========================================== */
+
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+
+  border-radius: 999px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+.dark .modal-container {
+  background: rgba(15, 23, 42, 0.94);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+}
+
+.dark .modal-header,
+.dark .modal-footer {
+  border-color: rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+}
+
+.dark .modal-title,
+.dark .confirm-title {
+  color: #ffffff;
+}
+
+.dark .modal-subtitle,
+.dark .confirm-description {
+  color: #94a3b8;
+}
+
+.dark .modal-close:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+
+    transform:
+      scale(0.92)
+      translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      scale(1)
+      translateY(0);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .modal-container {
+    max-width: 100%;
+    border-radius: 24px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1rem;
+  }
+
+  .modal-footer {
+    flex-direction: column;
+  }
+
+  .modal-footer > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-title {
+    font-size: 1.05rem;
+  }
+
+  .confirm-title {
+    font-size: 1.1rem;
+  }
+}

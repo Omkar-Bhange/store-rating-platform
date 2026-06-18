@@ -1,0 +1,307 @@
+/* ========================================
+   DARK THEME VARIABLES
+======================================== */
+
+.dark {
+  --bg-primary: #020617;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #1e293b;
+
+  --surface-primary: #0f172a;
+  --surface-secondary: #1e293b;
+
+  --card-bg: rgba(15, 23, 42, 0.7);
+  --modal-bg: rgba(15, 23, 42, 0.92);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border-color: rgba(148, 163, 184, 0.12);
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #06b6d4;
+
+  --primary: #6366f1;
+  --secondary: #8b5cf6;
+
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* ========================================
+   ROOT
+======================================== */
+
+.dark body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   APP TRANSITION
+======================================== */
+
+.dark * {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* ========================================
+   GLASSMORPHISM
+======================================== */
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  box-shadow: var(--shadow-md);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   NAVBAR
+======================================== */
+
+.dark .navbar {
+  background: rgba(15, 23, 42, 0.8);
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(18px);
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.dark .sidebar {
+  background: rgba(15, 23, 42, 0.92);
+
+  border-right: 1px solid
+    rgba(255, 255, 255, 0.06);
+}
+
+.dark .sidebar-link {
+  color: var(--text-secondary);
+}
+
+.dark .sidebar-link:hover {
+  background: rgba(99, 102, 241, 0.12);
+  color: white;
+}
+
+.dark .sidebar-link.active {
+  background: rgba(99, 102, 241, 0.18);
+
+  color: white;
+
+  border-left: 3px solid var(--primary);
+}
+
+/* ========================================
+   CARDS
+======================================== */
+
+.dark .dashboard-card {
+  background: var(--card-bg);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.06);
+
+  box-shadow: var(--shadow-md);
+}
+
+.dark .dashboard-card:hover {
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   TABLES
+======================================== */
+
+.dark table {
+  background: transparent;
+}
+
+.dark thead {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+.dark tbody tr {
+  border-color: rgba(255, 255, 255, 0.04);
+}
+
+.dark tbody tr:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.dark th {
+  color: var(--text-secondary);
+}
+
+.dark td {
+  color: var(--text-primary);
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.dark input,
+.dark textarea,
+.dark select {
+  background: rgba(15, 23, 42, 0.75);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  color: var(--text-primary);
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.dark .btn-primary {
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  color: white;
+}
+
+.dark .btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  color: var(--text-primary);
+}
+
+/* ========================================
+   MODAL
+======================================== */
+
+.dark .modal-content {
+  background: var(--modal-bg);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(24px);
+}
+
+/* ========================================
+   DROPDOWN
+======================================== */
+
+.dark .dropdown-menu {
+  background: rgba(15, 23, 42, 0.95);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   CHARTS
+======================================== */
+
+.dark .recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+
+.dark .recharts-text {
+  fill: #94a3b8;
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.dark ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 999px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ========================================
+   SELECTION
+======================================== */
+
+.dark ::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: white;
+}
+
+/* ========================================
+   BADGES
+======================================== */
+
+.dark .badge-success {
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+.dark .badge-warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.dark .badge-danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+.dark .badge-info {
+  background: rgba(6, 182, 212, 0.15);
+  color: #22d3ee;
+}

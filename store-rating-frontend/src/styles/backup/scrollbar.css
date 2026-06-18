@@ -1,0 +1,383 @@
+/* ==========================================
+   BREAKPOINTS
+
+   sm  : 640px
+   md  : 768px
+   lg  : 1024px
+   xl  : 1280px
+   2xl : 1536px
+========================================== */
+
+/* ==========================================
+   CONTAINER SYSTEM
+========================================== */
+
+.responsive-container {
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .responsive-container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .responsive-container {
+    max-width: 1536px;
+  }
+}
+
+/* ==========================================
+   DASHBOARD GRID
+========================================== */
+
+.dashboard-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.dashboard-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dashboard-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dashboard-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .dashboard-grid-2,
+  .dashboard-grid-3,
+  .dashboard-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  .mobile-full {
+    width: 100% !important;
+  }
+
+  .mobile-stack {
+    flex-direction: column !important;
+  }
+
+  .mobile-center {
+    text-align: center !important;
+  }
+
+  .mobile-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-p-0 {
+    padding: 0 !important;
+  }
+
+  .mobile-p-2 {
+    padding: 0.5rem !important;
+  }
+
+  .mobile-p-4 {
+    padding: 1rem !important;
+  }
+
+  .mobile-gap-2 {
+    gap: 0.5rem !important;
+  }
+
+  .mobile-gap-4 {
+    gap: 1rem !important;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dashboard-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tablet-hidden {
+    display: none !important;
+  }
+
+  .tablet-full {
+    width: 100% !important;
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .dashboard-grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================
+   SIDEBAR RESPONSIVE
+========================================== */
+
+.sidebar-mobile {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 280px;
+  height: 100vh;
+
+  z-index: 1000;
+
+  transform: translateX(-100%);
+
+  transition: transform 0.3s ease;
+}
+
+.sidebar-mobile.open {
+  transform: translateX(0);
+}
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  backdrop-filter: blur(4px);
+
+  z-index: 999;
+}
+
+/* ==========================================
+   RESPONSIVE TABLE
+========================================== */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 900px;
+}
+
+@media (max-width: 768px) {
+  .table-card-view tbody,
+  .table-card-view tr,
+  .table-card-view td {
+    display: block;
+    width: 100%;
+  }
+
+  .table-card-view thead {
+    display: none;
+  }
+
+  .table-card-view tr {
+    margin-bottom: 1rem;
+
+    border-radius: 1rem;
+
+    padding: 1rem;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid rgba(226, 232, 240, 1);
+  }
+
+  .dark .table-card-view tr {
+    background: rgba(15, 23, 42, 0.75);
+
+    border-color: rgba(
+      255,
+      255,
+      255,
+      0.08
+    );
+  }
+
+  .table-card-view td {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    padding: 0.5rem 0;
+  }
+
+  .table-card-view td::before {
+    content: attr(data-label);
+
+    font-weight: 600;
+
+    color: #64748b;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE FORMS
+========================================== */
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.form-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE MODALS
+========================================== */
+
+@media (max-width: 768px) {
+  .modal-mobile-full {
+    width: 100vw !important;
+    height: 100vh !important;
+
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+
+    border-radius: 0 !important;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE CHARTS
+========================================== */
+
+.chart-responsive {
+  width: 100%;
+  min-height: 320px;
+}
+
+@media (max-width: 768px) {
+  .chart-responsive {
+    min-height: 250px;
+  }
+}
+
+/* ==========================================
+   NAVBAR RESPONSIVE
+========================================== */
+
+.navbar-mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .navbar-mobile-actions {
+    gap: 0.5rem;
+  }
+
+  .navbar-desktop-only {
+    display: none !important;
+  }
+}
+
+/* ==========================================
+   TYPOGRAPHY RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+  .heading-xl {
+    font-size: 2rem !important;
+  }
+
+  .heading-lg {
+    font-size: 1.5rem !important;
+  }
+
+  .heading-md {
+    font-size: 1.25rem !important;
+  }
+
+  .text-responsive {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* ==========================================
+   UTILITIES
+========================================== */
+
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .show-mobile {
+    display: block !important;
+  }
+}
+
+.w-mobile-full {
+  width: auto;
+}
+
+@media (max-width: 768px) {
+  .w-mobile-full {
+    width: 100% !important;
+  }
+}
